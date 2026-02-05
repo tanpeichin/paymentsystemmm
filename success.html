@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment Successful | 404WEAR</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .success-container {
+            max-width: 500px;
+            width: 100%;
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+            border: 1px solid #eaeaea;
+        }
+        
+        .success-header {
+            background: linear-gradient(135deg, #000 0%, #333 100%);
+            color: white;
+            padding: 40px 30px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .success-header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 1px, transparent 1px);
+            background-size: 20px 20px;
+            animation: float 20s linear infinite;
+        }
+        
+        @keyframes float {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .success-icon {
+            font-size: 80px;
+            margin-bottom: 20px;
+            animation: scaleIn 0.5s ease-out;
+            color: #4CAF50;
+            position: relative;
+            z-index: 2;
+        }
+        
+        @keyframes scaleIn {
+            0% { transform: scale(0); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        
+        .success-header h1 {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .success-header p {
+            font-size: 16px;
+            opacity: 0.9;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .order-details {
+            padding: 30px;
+        }
+        
+        .detail-section {
+            margin-bottom: 30px;
+        }
+        
+        .detail-section h3 {
+            font-size: 18px;
+            font-weight: 600;
+            color: #000;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .detail-section h3 i {
+            color: #007bff;
+        }
+        
+        .detail-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+        
+        @media (max-width: 480px) {
+            .detail-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .detail-item {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 4px solid #007bff;
+        }
+        
+        .detail-label {
+            font-size: 13px;
+            color: #666;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .detail-value {
+            font-size: 16px;
+            font-weight: 600;
+            color: #000;
+        }
+        
+        .amount-highlight {
+            background: linear-gradient(135deg, #4CAF50 0%, #45a049 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 12px;
+            margin: 20px 0;
+            text-align: center;
+        }
+        
+        .amount-highlight .label {
+            font-size: 14px;
+            opacity: 0.9;
+            margin-bottom: 5px;
+        }
+        
+        .amount-highlight .value {
+            font-size: 36px;
+            font-weight: 700;
+        }
+        
+        .confirmation-message {
+            background: #e8f5e9;
+            color: #2e7d32;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 20px 0;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border: 1px solid #c8e6c9;
+        }
+        
+        .confirmation-message i {
+            font-size: 18px;
+        }
+        
+        .action-buttons {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+        }
+        
+        @media (max-width: 480px) {
+            .action-buttons {
+                flex-direction: column;
+            }
+        }
+        
+        .btn {
+            flex: 1;
+            padding: 16px 24px;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            text-decoration: none;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            border: none;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #000 0%, #333 100%);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+        }
+        
+        .btn-secondary {
+            background: #f8f9fa;
+            color: #333;
+            border: 2px solid #e0e0e0;
+        }
+        
+        .btn-secondary:hover {
+            background: #e9ecef;
+            border-color: #ccc;
+        }
+        
+        .receipt-note {
+            margin-top: 20px;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            font-size: 13px;
+            color: #666;
+            text-align: center;
+            border: 1px dashed #ddd;
+        }
+        
+        .store-info {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+            text-align: center;
+            color: #666;
+            font-size: 14px;
+        }
+        
+        .store-info strong {
+            color: #000;
+        }
+        
+        .loading {
+            text-align: center;
+            padding: 40px;
+            color: #666;
+        }
+        
+        .loading i {
+            font-size: 24px;
+            margin-bottom: 10px;
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <div class="success-container">
+        <div class="success-header">
+            <div class="success-icon">
+                <i class="fas fa-check-circle"></i>
+            </div>
+            <h1>Payment Successful!</h1>
+            <p>Thank you for your purchase at 404WEAR</p>
+        </div>
+        
+        <div class="order-details">
+            <!-- 订单信息会通过JS动态加载 -->
+            <div id="orderInfo" class="loading">
+                <i class="fas fa-spinner fa-spin"></i>
+                <p>Loading order details...</p>
+            </div>
+            
+            <div id="confirmationMessage" class="confirmation-message" style="display: none;">
+                <i class="fas fa-envelope"></i>
+                <span>A confirmation email has been sent to your email address.</span>
+            </div>
+            
+            <div class="action-buttons">
+                <a href="https://your-wix-site.com" class="btn btn-primary">
+                    <i class="fas fa-store"></i>
+                    Continue Shopping
+                </a>
+                <a href="#" class="btn btn-secondary" onclick="window.print()">
+                    <i class="fas fa-print"></i>
+                    Print Receipt
+                </a>
+            </div>
+            
+            <div class="receipt-note">
+                <i class="fas fa-info-circle"></i>
+                Keep this page for your records. You can also take a screenshot.
+            </div>
+            
+            <div class="store-info">
+                <p><strong>404WEAR Store</strong> • support@404wear.com</p>
+                <p>Order processed on <span id="processingDate"></span></p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 获取URL参数
+        const urlParams = new URLSearchParams(window.location.search);
+        
+        // 订单数据
+        const orderData = {
+            orderId: urlParams.get('orderId') || 'ORD-' + Date.now(),
+            transactionId: urlParams.get('transactionId') || 'TXN-' + Math.random().toString(36).substr(2, 9).toUpperCase(),
+            amount: urlParams.get('amount') || '0.00',
+            currency: urlParams.get('currency') || 'MYR',
+            status: urlParams.get('status') || 'completed',
+            timestamp: urlParams.get('timestamp') || new Date().toISOString()
+        };
+        
+        console.log('支付成功数据:', orderData);
+        
+        // 页面加载完成后显示订单信息
+        document.addEventListener('DOMContentLoaded', function() {
+            const orderInfoDiv = document.getElementById('orderInfo');
+            
+            // 创建订单信息HTML
+            const orderInfoHTML = `
+                <div class="detail-section">
+                    <h3><i class="fas fa-receipt"></i> Order Information</h3>
+                    <div class="detail-grid">
+                        <div class="detail-item">
+                            <div class="detail-label">Order ID</div>
+                            <div class="detail-value">${orderData.orderId}</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">Transaction ID</div>
+                            <div class="detail-value">${orderData.transactionId}</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">Status</div>
+                            <div class="detail-value" style="color: #4CAF50;">✅ ${orderData.status.toUpperCase()}</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">Payment Date</div>
+                            <div class="detail-value">${formatDate(orderData.timestamp)}</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="amount-highlight">
+                    <div class="label">Total Amount Paid</div>
+                    <div class="value">${orderData.currency} ${parseFloat(orderData.amount).toFixed(2)}</div>
+                </div>
+                
+                <div class="detail-section">
+                    <h3><i class="fas fa-info-circle"></i> Next Steps</h3>
+                    <div class="detail-grid">
+                        <div class="detail-item">
+                            <div class="detail-label">Order Processing</div>
+                            <div class="detail-value">1-2 business days</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">Shipping</div>
+                            <div class="detail-value">FREE Worldwide</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">Delivery Estimate</div>
+                            <div class="detail-value">7-14 business days</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">Contact Support</div>
+                            <div class="detail-value">support@404wear.com</div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            // 更新页面内容
+            orderInfoDiv.innerHTML = orderInfoHTML;
+            orderInfoDiv.className = 'order-info-loaded';
+            
+            // 显示确认消息
+            document.getElementById('confirmationMessage').style.display = 'flex';
+            
+            // 更新处理日期
+            document.getElementById('processingDate').textContent = formatDate(orderData.timestamp);
+            
+            // 添加打印样式
+            addPrintStyles();
+            
+            // 发送虚拟分析事件（实际项目中发送到服务器）
+            logPurchase();
+        });
+        
+        // 格式化日期
+        function formatDate(isoString) {
+            const date = new Date(isoString);
+            return date.toLocaleDateString('en-MY', {
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit'
+            });
+        }
+        
+        // 添加打印样式
+        function addPrintStyles() {
+            const style = document.createElement('style');
+            style.textContent = `
+                @media print {
+                    body {
+                        background: white !important;
+                        padding: 0 !important;
+                    }
+                    .success-container {
+                        box-shadow: none !important;
+                        border: 1px solid #ddd !important;
+                    }
+                    .action-buttons, .receipt-note {
+                        display: none !important;
+                    }
+                }
+            `;
+            document.head.appendChild(style);
+        }
+        
+        // 记录购买（模拟）
+        function logPurchase() {
+            console.log('🎉 购买记录:', {
+                orderId: orderData.orderId,
+                amount: orderData.amount,
+                currency: orderData.currency,
+                timestamp: new Date().toISOString()
+            });
+            
+            // 在实际项目中，这里可以发送到Google Analytics或其他分析工具
+            if (typeof gtag !== 'undefined') {
+                gtag('event', 'purchase', {
+                    transaction_id: orderData.orderId,
+                    value: parseFloat(orderData.amount),
+                    currency: orderData.currency,
+                    items: []
+                });
+            }
+        }
+        
+        // 分享功能
+        function shareOrder() {
+            const shareText = `I just made a purchase from 404WEAR! Order ID: ${orderData.orderId}, Amount: ${orderData.currency} ${orderData.amount}`;
+            
+            if (navigator.share) {
+                navigator.share({
+                    title: 'My 404WEAR Purchase',
+                    text: shareText,
+                    url: window.location.href
+                });
+            } else {
+                navigator.clipboard.writeText(shareText).then(() => {
+                    alert('Order details copied to clipboard!');
+                });
+            }
+        }
+    </script>
+</body>
+</html>
